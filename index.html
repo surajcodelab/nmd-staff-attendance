@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'self'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sign in | NMD PVT LTD</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="auth-page">
+  <noscript><p class="alert alert-warn">JavaScript is required to use this app.</p></noscript>
+  <main class="auth-shell">
+    <a class="brand" href="index.html" aria-label="NMD PVT LTD home">
+      <img class="brand-logo" data-logo-src="assets/logo.png" alt="NMD PVT LTD logo">
+      <span class="brand-fallback">NMD <b>PVT LTD</b></span>
+    </a>
+
+    <div id="notice" class="alert" role="status" hidden></div>
+
+    <section class="card auth-card" id="login-panel" aria-labelledby="login-title" hidden>
+      <h1 id="login-title">Sign in</h1>
+      <p class="muted">Use your Employee ID and password to mark your attendance.</p>
+      <form id="login-form" novalidate>
+        <div class="field">
+          <label for="login-id">Employee ID</label>
+          <input id="login-id" type="text" autocomplete="username" autocapitalize="characters" spellcheck="false" maxlength="32" placeholder="e.g. EMP-1024" aria-describedby="login-id-error">
+          <p class="field-error" id="login-id-error"></p>
+        </div>
+        <div class="field">
+          <label for="login-password">Password</label>
+          <div class="input-with-button">
+            <input id="login-password" type="password" autocomplete="current-password" maxlength="128" aria-describedby="caps-hint login-password-error">
+            <button type="button" class="link-button" data-toggle-password aria-controls="login-password" aria-label="Show password">Show</button>
+          </div>
+          <p class="field-hint warn" id="caps-hint" hidden>Caps Lock is on.</p>
+          <p class="field-error" id="login-password-error"></p>
+        </div>
+        <button class="button button-full" type="submit" id="login-submit">Sign in</button>
+        <p class="form-message" id="login-message" role="alert"></p>
+      </form>
+      <p class="muted small">Forgot your password? Ask your administrator for a reset.</p>
+    </section>
+
+    <section class="card auth-card" id="setup-panel" aria-labelledby="setup-title" hidden>
+      <h1 id="setup-title">Create the administrator account</h1>
+      <p class="muted">First-time setup. This account adds employees and can correct attendance. There is no password recovery, so keep the password safe.</p>
+      <form id="setup-form" novalidate>
+        <div class="field">
+          <label for="setup-id">Employee ID</label>
+          <input id="setup-id" type="text" autocomplete="username" autocapitalize="characters" spellcheck="false" maxlength="32" placeholder="e.g. HR-001" aria-describedby="setup-id-error">
+          <p class="field-error" id="setup-id-error"></p>
+        </div>
+        <div class="field">
+          <label for="setup-name">Full name</label>
+          <input id="setup-name" type="text" autocomplete="name" maxlength="60" aria-describedby="setup-name-error">
+          <p class="field-error" id="setup-name-error"></p>
+        </div>
+        <div class="field">
+          <label for="setup-password">Password</label>
+          <div class="input-with-button">
+            <input id="setup-password" type="password" autocomplete="new-password" maxlength="128" aria-describedby="setup-checklist setup-password-error">
+            <button type="button" class="link-button" data-toggle-password aria-controls="setup-password" aria-label="Show password">Show</button>
+          </div>
+          <ul class="checklist" id="setup-checklist" aria-live="polite"></ul>
+          <p class="field-error" id="setup-password-error"></p>
+        </div>
+        <div class="field">
+          <label for="setup-confirm">Confirm password</label>
+          <input id="setup-confirm" type="password" autocomplete="new-password" maxlength="128" aria-describedby="setup-confirm-error">
+          <p class="field-error" id="setup-confirm-error"></p>
+        </div>
+        <button class="button button-full" type="submit" id="setup-submit">Create account</button>
+        <p class="form-message" id="setup-message" role="alert"></p>
+      </form>
+    </section>
+
+    <section class="card auth-card" id="problem-panel" aria-labelledby="problem-title" role="alert" hidden>
+      <h1 id="problem-title">The app cannot start</h1>
+      <p id="problem-text"></p>
+    </section>
+
+    <p class="auth-footer small muted" data-footer></p>
+  </main>
+  <div class="toast-region" aria-live="polite" aria-atomic="true"></div>
+  <script src="js/common.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/login.js"></script>
+</body>
+</html>

@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en" class="auth-pending">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'self'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My attendance | NMD PVT LTD</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <noscript><p class="alert alert-warn">JavaScript is required to use this app.</p></noscript>
+  <header class="topbar" id="topbar"></header>
+  <main class="container">
+    <section class="page-heading">
+      <p class="eyebrow" id="today-label"></p>
+      <h1 id="greeting">Hello</h1>
+      <p class="muted" id="office-hours"></p>
+    </section>
+
+    <div class="grid-two">
+      <section class="card" aria-labelledby="today-title">
+        <h2 id="today-title">Today's attendance</h2>
+        <div id="today-done" hidden></div>
+        <form id="attendance-form" novalidate>
+          <fieldset class="field">
+            <legend>How are you working today?</legend>
+            <div class="segmented">
+              <label><input type="radio" name="status" value="Present" aria-describedby="status-error"><span>Present</span></label>
+              <label><input type="radio" name="status" value="Half Day" aria-describedby="status-error"><span>Half Day</span></label>
+              <label><input type="radio" name="status" value="Absent" aria-describedby="status-error"><span>Absent</span></label>
+            </div>
+            <p class="field-error" id="status-error" role="alert"></p>
+          </fieldset>
+          <div class="field">
+            <label for="note">Note <span class="optional">(optional)</span></label>
+            <textarea id="note" rows="3" maxlength="160" aria-describedby="note-count note-error"></textarea>
+            <p class="field-hint" id="note-count">0 / 160</p>
+            <p class="field-error" id="note-error"></p>
+          </div>
+          <button class="button" type="submit" id="attendance-submit">Submit attendance</button>
+          <p class="muted small form-note">You can submit once per day. Ask HR if something needs correcting.</p>
+        </form>
+      </section>
+
+      <section class="card" aria-labelledby="month-title">
+        <h2 id="month-title">This month</h2>
+        <div class="stats stats-3">
+          <div class="stat stat-present"><span class="stat-label">Present</span><b class="stat-value" id="m-present">0</b></div>
+          <div class="stat stat-half"><span class="stat-label">Half Day</span><b class="stat-value" id="m-half">0</b></div>
+          <div class="stat stat-absent"><span class="stat-label">Absent</span><b class="stat-value" id="m-absent">0</b></div>
+        </div>
+      </section>
+    </div>
+
+    <section class="card" aria-labelledby="history-title">
+      <h2 id="history-title">Attendance history</h2>
+      <div class="table-wrap">
+        <table class="table" id="history-table">
+          <thead><tr><th>Date</th><th>Day</th><th>Status</th><th>Time</th><th>Entered</th><th>Note</th></tr></thead>
+          <tbody id="history-body"></tbody>
+        </table>
+      </div>
+      <p class="empty" id="history-empty" hidden>No attendance recorded yet.</p>
+    </section>
+  </main>
+  <footer class="footer"><p data-footer></p></footer>
+  <div class="toast-region" aria-live="polite" aria-atomic="true"></div>
+  <script src="js/common.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/employee.js"></script>
+</body>
+</html>

@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en" class="auth-pending">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'self'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Admin dashboard | NMD PVT LTD</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <noscript><p class="alert alert-warn">JavaScript is required to use this app.</p></noscript>
+  <header class="topbar" id="topbar"></header>
+  <main class="container">
+    <section class="page-heading">
+      <p class="eyebrow">Admin</p>
+      <h1>Attendance dashboard</h1>
+      <p class="muted" id="roster-subtitle"></p>
+    </section>
+
+    <section class="stats stats-5" aria-label="Attendance summary for the selected date">
+      <div class="stat"><span class="stat-label">Active staff</span><b class="stat-value" id="s-staff">0</b></div>
+      <div class="stat stat-present"><span class="stat-label">Present</span><b class="stat-value" id="s-present">0</b></div>
+      <div class="stat stat-half"><span class="stat-label">Half Day</span><b class="stat-value" id="s-half">0</b></div>
+      <div class="stat stat-absent"><span class="stat-label">Absent</span><b class="stat-value" id="s-absent">0</b></div>
+      <div class="stat"><span class="stat-label">Not marked</span><b class="stat-value" id="s-missing">0</b></div>
+    </section>
+
+    <section class="card" aria-labelledby="roster-title">
+      <div class="card-head">
+        <div>
+          <h2 id="roster-title">Daily attendance</h2>
+          <p class="muted small">Mark or correct anyone's status for the selected day.</p>
+        </div>
+        <div class="toolbar">
+          <label class="inline-field"><span>Date</span><input type="date" id="roster-date" aria-describedby="roster-date-error"></label>
+          <label class="inline-field"><span class="sr-only">Search staff</span><input type="search" id="roster-search" placeholder="Search staff" autocomplete="off"></label>
+        </div>
+      </div>
+      <p class="field-error" id="roster-date-error"></p>
+      <div class="table-wrap">
+        <table class="table" id="roster-table">
+          <thead><tr><th>Employee</th><th>Status</th><th>Time</th><th>Entered</th><th>Note</th><th>Update</th></tr></thead>
+          <tbody id="roster-body"></tbody>
+        </table>
+      </div>
+      <p class="empty" id="roster-empty" hidden></p>
+    </section>
+
+    <section class="card" aria-labelledby="staff-title">
+      <div class="card-head">
+        <div>
+          <h2 id="staff-title">Staff</h2>
+          <p class="muted small">New accounts get a temporary password the employee must change at first sign-in.</p>
+        </div>
+      </div>
+      <div class="alert alert-warn" id="temp-box" role="status" hidden></div>
+      <form id="add-form" class="form-grid" novalidate>
+        <div class="field">
+          <label for="new-id">Employee ID</label>
+          <input id="new-id" type="text" maxlength="32" autocapitalize="characters" spellcheck="false" autocomplete="off" placeholder="EMP-1024" aria-describedby="new-id-error">
+          <p class="field-error" id="new-id-error"></p>
+        </div>
+        <div class="field">
+          <label for="new-name">Full name</label>
+          <input id="new-name" type="text" maxlength="60" autocomplete="off" aria-describedby="new-name-error">
+          <p class="field-error" id="new-name-error"></p>
+        </div>
+        <div class="field">
+          <label for="new-department">Department <span class="optional">(optional)</span></label>
+          <input id="new-department" type="text" maxlength="40" autocomplete="off" aria-describedby="new-department-error">
+          <p class="field-error" id="new-department-error"></p>
+        </div>
+        <div class="field">
+          <label for="new-role">Role</label>
+          <select id="new-role" aria-describedby="new-role-error">
+            <option value="employee" selected>Employee</option>
+            <option value="admin">Admin</option>
+          </select>
+          <p class="field-error" id="new-role-error"></p>
+        </div>
+        <div class="field field-action"><button class="button" type="submit">Add employee</button></div>
+      </form>
+      <div class="table-wrap">
+        <table class="table">
+          <thead><tr><th>Employee ID</th><th>Name</th><th>Department</th><th>Role</th><th>Status</th><th>Actions</th></tr></thead>
+          <tbody id="staff-body"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+  <footer class="footer"><p data-footer></p></footer>
+  <div class="toast-region" aria-live="polite" aria-atomic="true"></div>
+  <script src="js/common.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>
